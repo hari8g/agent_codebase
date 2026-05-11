@@ -1,0 +1,35 @@
+release_policy:
+  release_types:
+    patch:
+      allowed_changes:
+        - bug_fix
+        - documentation
+        - minor_internal_change
+    minor:
+      allowed_changes:
+        - new_feature
+        - backward_compatible_api
+    major:
+      allowed_changes:
+        - breaking_change
+        - migration_required
+
+  gates:
+    staging:
+      required:
+        - green_ci
+        - security_scan_passed
+        - changelog_updated
+        - release_notes_generated
+
+    production:
+      required:
+        - staging_deployed
+        - smoke_tests_passed
+        - rollback_plan_available
+        - human_approval
+        - no_critical_security_findings
+
+  rollback:
+    require_previous_artifact: true
+    require_database_rollback_plan_for_migrations: true

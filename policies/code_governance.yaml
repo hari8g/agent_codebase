@@ -1,0 +1,48 @@
+code_governance:
+  protected_branches:
+    - main
+    - production
+
+  required_for_new_api:
+    - auth_check
+    - input_validation
+    - error_handling
+    - api_documentation
+    - integration_test
+    - audit_logging
+
+  required_for_csv_export:
+    - rbac_check
+    - row_limit
+    - csv_injection_protection
+    - audit_log
+    - integration_test
+
+  forbidden_patterns:
+    - direct_database_access_from_agent
+    - hardcoded_secret
+    - disabling_tests
+    - bypassing_auth
+    - unpaginated_large_query
+    - direct_push_to_main
+    - production_deploy_without_approval
+
+  architecture_rules:
+    - backend_routes_must_call_service_layer
+    - agents_must_call_tool_registry
+    - tool_registry_must_call_lambda_or_safe_execution_layer
+    - no_agent_direct_database_access
+    - all_external_actions_must_be_audited
+
+  minimum_test_requirements:
+    new_feature:
+      - unit_test
+      - integration_test
+    bug_fix:
+      - regression_test
+    api_change:
+      - contract_test
+      - integration_test
+    security_sensitive_change:
+      - security_test
+      - authorization_test

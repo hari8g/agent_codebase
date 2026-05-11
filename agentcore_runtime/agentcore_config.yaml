@@ -1,0 +1,14 @@
+agent_name: engineering-governance-agent
+runtime: agentcore-placeholder
+entrypoint: agentcore_runtime.agent:invoke_agent
+memory_enabled: true
+observability_enabled: true
+environment_variables:
+  ENV: local
+  MOCK_TOOLS: "true"
+  MOCK_AUTH: "true"
+  LANGFUSE_ENABLED: "false"
+  MEMORY_BACKEND: local
+notes:
+  - TODO: Replace placeholder runtime with real AgentCore packaging metadata.
+  - TODO: Wire VPC endpoints, secrets manager, and private API Gateway authorizers.

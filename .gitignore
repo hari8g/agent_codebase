@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+.env
+!.env.example
+
+# Local memory / artifacts
+.local_memory/
+*.db
+dist/
+build/
+*.egg-info/
+.cdk.out/
+cdk.out/
+
+# Node
+node_modules/
+apps/web/dist/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log

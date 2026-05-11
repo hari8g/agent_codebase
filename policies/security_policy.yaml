@@ -1,0 +1,21 @@
+security_policy:
+  forbidden:
+    - hardcoded_credentials
+    - plain_text_secrets
+    - disabled_auth
+    - disabled_tls
+    - unsafe_deserialization
+    - shell_command_injection
+
+  require_review_for:
+    - auth_changes
+    - permission_changes
+    - deployment_changes
+    - database_migrations
+    - dependency_major_updates
+
+  scans:
+    required:
+      - secret_scan
+      - dependency_scan
+      - static_analysis

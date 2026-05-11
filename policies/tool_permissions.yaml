@@ -1,0 +1,45 @@
+roles:
+  viewer:
+    tools:
+      - search_codebase
+      - read_file
+      - scan_repository
+
+  developer:
+    inherits:
+      - viewer
+    tools:
+      - create_branch
+      - propose_patch
+      - apply_patch
+      - run_tests
+      - run_lint
+      - run_security_scan
+      - open_pull_request
+
+  engineering_lead:
+    inherits:
+      - developer
+    tools:
+      - update_changelog
+      - generate_release_notes
+      - create_release_candidate
+      - post_pr_comment
+      - update_documentation
+      - create_architecture_decision_record
+
+  release_manager:
+    inherits:
+      - engineering_lead
+    tools:
+      - deploy_to_staging
+      - rollback_release
+
+  admin:
+    tools:
+      - "*"
+
+approval_required:
+  - deploy_to_production
+  - rollback_release
+  - destructive_repo_operation

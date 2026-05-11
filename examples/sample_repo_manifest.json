@@ -1,0 +1,13 @@
+{
+  "repo_name": "fms-platform",
+  "root": "/virtual/fms-platform",
+  "files": [
+    {"path": "backend/reports/routes.py", "size": 12040, "extension": ".py", "module_type": "python"},
+    {"path": "backend/reports/service.py", "size": 18200, "extension": ".py", "module_type": "python"},
+    {"path": "backend/common/exporters/csv_exporter.py", "size": 4300, "extension": ".py", "module_type": "python"},
+    {"path": "frontend/pages/reports/DowntimeReport.tsx", "size": 9800, "extension": ".tsx", "module_type": "typescript"},
+    {"path": "tests/reports/test_downtime.py", "size": 2400, "extension": ".py", "module_type": "python"},
+    {"path": "docs/api/reports.md", "size": 3100, "extension": ".md", "module_type": "markdown"},
+    {"path": "CHANGELOG.md", "size": 900, "extension": ".md", "module_type": "markdown"}
+  ]
+}
